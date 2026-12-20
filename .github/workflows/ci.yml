@@ -81,7 +81,7 @@ jobs:
       - name: Install probe dependencies
         run: pip install "httpx>=0.27,<1" "websockets>=13,<17"
       - name: Start the stack
-        run: docker compose up -d --build
+        run: docker compose up -d --build --wait
       - name: End-to-end checks
         run: python scripts/e2e.py
       - name: Compose logs on failure

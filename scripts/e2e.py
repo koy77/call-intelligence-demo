@@ -54,6 +54,22 @@ def wait_ready(client: httpx.Client, timeout: float = 90.0) -> dict:
     raise AssertionError(f"stack is not ready: {last}")
 
 
+def wait_web(client: httpx.Client, timeout: float = 45.0) -> None:
+    """nginx and its upstream need a moment after `compose up -d` returns."""
+    deadline = time.time() + timeout
+    last: object = None
+    while time.time() < deadline:
+        try:
+            response = client.get("/api/analytics/overview")
+            if response.status_code == 200:
+                return
+            last = response.status_code
+        except httpx.HTTPError as exc:
+            last = exc
+        time.sleep(0.3)
+    raise AssertionError(f"web proxy is not ready: {last}")
+
+
 def wait_call(client: httpx.Client, call_id: str, timeout: float = 30.0) -> dict:
     deadline = time.time() + timeout
     last = None
@@ -101,6 +117,7 @@ def main() -> int:
     with httpx.Client(base_url=API, timeout=15.0) as client, httpx.Client(base_url=WEB, timeout=15.0) as web:
         ready = wait_ready(client)
         check.ok(ready["status"] == "ok", "/readyz reports db+redis ready")
+        wait_web(web)
 
         check.ok(web.get("/api/analytics/overview").status_code == 200, "nginx proxies /api to the API")
         html = web.get("/").text
