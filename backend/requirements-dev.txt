@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest==8.4.2
+pytest-timeout==2.4.0
+ruff==0.17.8
+websockets==16.1.1

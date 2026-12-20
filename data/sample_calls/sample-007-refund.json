@@ -1,0 +1,33 @@
+{
+  "external_id": "sample-007",
+  "channel": "voice",
+  "agent": "Marta H.",
+  "customer": "Serhiy B.",
+  "language": "en",
+  "turns": [
+    {
+      "speaker": "agent",
+      "text": "Hello, this is Marta H.. I understand you are calling about a refund?"
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, I returned the order last week but the payment has not been refunded yet."
+    },
+    {
+      "speaker": "agent",
+      "text": "Let me check the return details and the payment status in our billing system."
+    },
+    {
+      "speaker": "customer",
+      "text": "Thank you. I am a bit annoyed because nobody informed me about the delay."
+    },
+    {
+      "speaker": "agent",
+      "text": "I will confirm the refund with the payment team today and I will send you a receipt by email."
+    },
+    {
+      "speaker": "customer",
+      "text": "Perfect, thank you for resolving this so quickly."
+    }
+  ]
+}

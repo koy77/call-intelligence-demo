@@ -1,0 +1,37 @@
+{
+  "external_id": "sample-019",
+  "channel": "voice",
+  "agent": "Marta H.",
+  "customer": "Yuliya R.",
+  "language": "en",
+  "turns": [
+    {
+      "speaker": "agent",
+      "text": "Hello, this is Marta H. from the delivery desk. How can I help?"
+    },
+    {
+      "speaker": "customer",
+      "text": "My package is two weeks late and the tracking page has not changed since Monday."
+    },
+    {
+      "speaker": "agent",
+      "text": "I am sorry for the delay. Let me check the courier tracking and the local shipment status."
+    },
+    {
+      "speaker": "customer",
+      "text": "The delivery was promised last week. I am disappointed, this is the second delay."
+    },
+    {
+      "speaker": "agent",
+      "text": "I will arrange a replacement shipment today and I will follow up with the courier for you."
+    },
+    {
+      "speaker": "agent",
+      "text": "Your new tracking number starts with REF-0019-802."
+    },
+    {
+      "speaker": "customer",
+      "text": "Alright, thank you. Please call me back when the package is shipped."
+    }
+  ]
+}

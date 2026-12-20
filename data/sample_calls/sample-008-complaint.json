@@ -1,0 +1,33 @@
+{
+  "external_id": "sample-008",
+  "channel": "voice",
+  "agent": "Ihor V.",
+  "customer": "Petro L.",
+  "language": "en",
+  "turns": [
+    {
+      "speaker": "agent",
+      "text": "Hello, this is Ihor V.. How can I help?"
+    },
+    {
+      "speaker": "customer",
+      "text": "The last three invoices were wrong and nobody answered my emails. This is unacceptable."
+    },
+    {
+      "speaker": "agent",
+      "text": "I am very sorry about this experience. Let me review the invoices and the email history right now."
+    },
+    {
+      "speaker": "customer",
+      "text": "I want to speak to your supervisor if this is not fixed today. I am really angry."
+    },
+    {
+      "speaker": "agent",
+      "text": "I will escalate this to my manager immediately and I will send the corrected invoices within the hour."
+    },
+    {
+      "speaker": "customer",
+      "text": "Okay. I will wait for your manager to call me back today."
+    }
+  ]
+}

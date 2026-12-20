@@ -1,0 +1,90 @@
+name: callintel
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: callintel
+      POSTGRES_PASSWORD: callintel
+      POSTGRES_DB: callintel
+    ports:
+      - "127.0.0.1:15432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U callintel -d callintel"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:16379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: ./backend
+    environment: &backend-env
+      DATABASE_URL: postgresql+psycopg://callintel:callintel@db:5432/callintel
+      REDIS_URL: redis://redis:6379/0
+      ANALYZER: ${ANALYZER:-auto}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-30}
+      ASR_BACKEND: ${ASR_BACKEND:-none}
+      WHISPER_MODEL: ${WHISPER_MODEL:-tiny}
+      DATA_DIR: /data
+      RUN_MIGRATIONS: "1"
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
+    ports:
+      - "127.0.0.1:18110:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+      start_period: 5s
+    volumes:
+      - app-data:/data
+
+  worker:
+    build: ./backend
+    environment:
+      <<: *backend-env
+      RUN_MIGRATIONS: "0"
+    command: ["celery", "-A", "app.worker", "worker", "--loglevel=INFO", "--concurrency=2", "-Q", "calls"]
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - app-data:/data
+
+  web:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:18111:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  db-data:
+  app-data:
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 10.231.0.0/24

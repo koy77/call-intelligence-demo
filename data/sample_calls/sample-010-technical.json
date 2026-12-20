@@ -1,0 +1,37 @@
+{
+  "external_id": "sample-010",
+  "channel": "voice",
+  "agent": "Dmytro S.",
+  "customer": "Natalia V.",
+  "language": "en",
+  "turns": [
+    {
+      "speaker": "agent",
+      "text": "Good morning, support team, Dmytro S. speaking. What can I help you with?"
+    },
+    {
+      "speaker": "customer",
+      "text": "Hi, the mobile app crashes every time I try to log in with my new password."
+    },
+    {
+      "speaker": "agent",
+      "text": "Let me check the latest error reports for your account. Is the app updated to the latest version?"
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, I installed the update this morning but the login is still broken."
+    },
+    {
+      "speaker": "agent",
+      "text": "I will send you a reset link and a short setup guide right now. Could you try signing in again?"
+    },
+    {
+      "speaker": "agent",
+      "text": "The support ticket number for this issue is REF-0010-639."
+    },
+    {
+      "speaker": "customer",
+      "text": "It works now, thank you so much. Great support, I really appreciate it."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "external_id": "sample-005",
+  "channel": "voice",
+  "agent": "Olena K.",
+  "customer": "Oksana T.",
+  "language": "en",
+  "turns": [
+    {
+      "speaker": "agent",
+      "text": "Thanks for contacting sales, this is Olena K.. Are you looking at a plan for your team?"
+    },
+    {
+      "speaker": "customer",
+      "text": "Hi. I need the price for the team plan and whether there is a discount for annual billing."
+    },
+    {
+      "speaker": "agent",
+      "text": "The team plan is on our pricing page. Let me prepare a quote with the annual discount for you."
+    },
+    {
+      "speaker": "customer",
+      "text": "Thanks, that would help. The monthly plan looked quite expensive for a small team."
+    },
+    {
+      "speaker": "agent",
+      "text": "I will send the quote by email today and I will include a comparison of the tiers for you."
+    },
+    {
+      "speaker": "customer",
+      "text": "Great, thank you. I will review the quote with my partner."
+    }
+  ]
+}

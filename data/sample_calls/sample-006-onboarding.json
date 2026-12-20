@@ -1,0 +1,37 @@
+{
+  "external_id": "sample-006",
+  "channel": "chat",
+  "agent": "Dmytro S.",
+  "customer": "Mykola D.",
+  "language": "en",
+  "turns": [
+    {
+      "speaker": "agent",
+      "text": "Welcome to the onboarding session. Today I will help you set up your workspace."
+    },
+    {
+      "speaker": "customer",
+      "text": "Thank you. I managed to install the desktop app and configure my profile, but I cannot activate the team plan."
+    },
+    {
+      "speaker": "agent",
+      "text": "Let me look at your workspace settings. I will send you an activation link for the team plan."
+    },
+    {
+      "speaker": "customer",
+      "text": "Great, the activation link works. Everything is set up and the dashboard looks good."
+    },
+    {
+      "speaker": "agent",
+      "text": "Perfect. I will follow up by email with a getting started tutorial and a checklist for your team."
+    },
+    {
+      "speaker": "agent",
+      "text": "Your onboarding checklist number is REF-0006-708."
+    },
+    {
+      "speaker": "customer",
+      "text": "Sounds good, thank you for the help."
+    }
+  ]
+}

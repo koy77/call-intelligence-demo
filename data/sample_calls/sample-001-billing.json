@@ -1,0 +1,37 @@
+{
+  "external_id": "sample-001",
+  "channel": "voice",
+  "agent": "Olena K.",
+  "customer": "Andriy M.",
+  "language": "en",
+  "turns": [
+    {
+      "speaker": "agent",
+      "text": "Thank you for calling NovaPay support, my name is Olena K.. How can I help you today?"
+    },
+    {
+      "speaker": "customer",
+      "text": "Hello. I was charged twice for my November invoice and I am really frustrated about it."
+    },
+    {
+      "speaker": "agent",
+      "text": "I am sorry about that. Let me check your account and the last two payments right now."
+    },
+    {
+      "speaker": "customer",
+      "text": "I want a refund for the duplicate charge today. Otherwise I will cancel my subscription."
+    },
+    {
+      "speaker": "agent",
+      "text": "I will send you a corrected invoice today and I will escalate the refund to our billing team."
+    },
+    {
+      "speaker": "agent",
+      "text": "Just to confirm the reference number for your case is REF-0001-703."
+    },
+    {
+      "speaker": "customer",
+      "text": "Okay, thank you. Please call me back when the refund is done."
+    }
+  ]
+}

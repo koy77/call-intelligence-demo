@@ -1,0 +1,33 @@
+{
+  "external_id": "sample-020",
+  "channel": "voice",
+  "agent": "Ihor V.",
+  "customer": "Iryna P.",
+  "language": "en",
+  "turns": [
+    {
+      "speaker": "agent",
+      "text": "Hi, thank you for calling. You mentioned you want to close your account?"
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes. The last delivery arrived damaged and the support was useless. I want to cancel."
+    },
+    {
+      "speaker": "agent",
+      "text": "I understand how frustrating that is. Let me check the shipment and see what compensation we can offer."
+    },
+    {
+      "speaker": "customer",
+      "text": "I am disappointed and I want to cancel. I will switch to a competitor unless this is fixed today."
+    },
+    {
+      "speaker": "agent",
+      "text": "I will arrange a free replacement delivery today and I will escalate the complaint to my manager for a discount."
+    },
+    {
+      "speaker": "customer",
+      "text": "Fine, but please call me back when the replacement is shipped."
+    }
+  ]
+}
